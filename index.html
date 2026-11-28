@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Nysha Zaveri Times — birthday edition.">
+  <title>Nysha Zaveri Times</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <img class="masthead-sticker" src="assets/masthead-sticker.webp" alt="" aria-hidden="true">
+    <img class="masthead-title-art" src="assets/masthead-wordmark.png" alt="Nysha Zaveri Times">
+  </header>
+
+  <main id="site" aria-live="polite">
+    <!-- WORDLE -->
+    <section class="view is-active" id="wordleView" aria-label="Wordle">
+      <p class="grade-note">peaked in 10th grade</p>
+      <div class="game-shell">
+        <div class="wordle-topbar" aria-label="Wordle header">
+          <span class="wordle-icon menu-icon">≡</span>
+          <span class="wordle-icon help-icon">?</span>
+          <div class="wordle-brand">Wordle</div>
+          <span class="wordle-icon stats-icon">▥</span>
+          <span class="wordle-icon settings-icon">⚙</span>
+        </div>
+        <div class="wordle-board" id="wordleBoard" aria-label="Six guesses, five letters"></div>
+        <div class="wordle-keyboard" id="wordleKeyboard" aria-label="On-screen keyboard"></div>
+        <div class="game-status" id="wordleStatus" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- WORDLE SUCCESS -->
+    <section class="view" id="wordleWinView" hidden>
+      <div class="celebration-shell">
+        <h1 class="big-blackletter">HAPPY BIRTHDAY BITCH!!</h1>
+        <img class="birthday-portrait" src="assets/birthday-reveal.webp" alt="Nysha">
+        <button class="pill-button" id="wordleContinue">Connections</button>
+      </div>
+    </section>
+
+    <!-- CONNECTIONS -->
+    <section class="view" id="connectionsView" hidden>
+      <div class="connections-shell">
+        <p class="grade-note">peaked in 10th grade</p>
+        <h1 class="connections-heading">Connections</h1>
+        <div class="solved-groups" id="solvedGroups"></div>
+        <div class="connections-grid" id="connectionsGrid" aria-label="Connections puzzle"></div>
+        <div class="connections-controls">
+          <button class="outline-button" id="shuffleButton" type="button">Shuffle</button>
+          <button class="outline-button" id="deselectButton" type="button">Deselect all</button>
+          <button class="outline-button dark-button" id="submitButton" type="button" disabled>Submit</button>
+        </div>
+        <div class="mistake-dots" id="mistakeDots" aria-label="Mistakes remaining"></div>
+        <div class="connections-end" id="connectionsEnd" hidden>
+          <button class="pill-button" id="connectionsContinue" type="button">move on (not that ur capable)</button>
+        </div>
+        <div class="game-over" id="gameOver" hidden>
+          <span>Try again.</span>
+          <button class="outline-button" id="retryConnections" type="button">Restart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOS COVER THE MESSAGE; EACH CLICK SENDS ONE FLYING AWAY -->
+    <section class="view" id="messageRevealView" hidden>
+      <div class="message-stage-wrap">
+        <div class="message-stage" id="messageStage">
+          <article class="message-paper" id="messagePaper">
+            <div class="message-copy" id="messageCopy"></div>
+            <div class="message-next-wrap" id="messageNextWrap" hidden>
+              <button class="pill-button" id="messageContinue" type="button">Continue</button>
+            </div>
+          </article>
+          <div class="photo-curtain" id="photoCurtain" aria-label="Tap each photograph to send it flying away"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYLIST -->
+    <section class="view" id="spotifyView" hidden>
+      <div class="link-page playlist-page">
+        <h1 class="page-heading">Playlist</h1>
+        <div class="spotify-frame-wrap">
+          <iframe
+            title="Nysha's birthday playlist"
+            src="https://open.spotify.com/embed/playlist/7saGJ89qkoKsNp3ciU0Blh?utm_source=generator"
+            width="100%" height="352" frameborder="0" allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"></iframe>
+        </div>
+        <div class="link-actions">
+          <a class="spotify-link" href="https://open.spotify.com/playlist/7saGJ89qkoKsNp3ciU0Blh?si=454119b9ed1d4930&amp;pt=634e83da426d268c5662b71e51450761" target="_blank" rel="noopener noreferrer">OPEN ON SPOTIFY</a>
+          <button class="pill-button" id="spotifyContinue" type="button">One last thing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURPRISE VIDEO: only the video and the reveal button. -->
+    <section class="view" id="youtubeView" hidden>
+      <div class="surprise-video-page">
+        <div class="surprise-player-shell">
+          <div id="youtubePlayer" class="surprise-player" aria-label="Video player"></div>
+          <button class="play-fallback" id="playFallback" type="button" aria-label="Play video" hidden>▶</button>
+        </div>
+        <button class="pill-button welcome-button" id="youtubeContinue" type="button" hidden>ur welcome-</button>
+      </div>
+    </section>
+
+    <!-- FINAL BIRTHDAY PAGE -->
+    <section class="view" id="finalView" hidden>
+      <div class="final-shell">
+        <div class="final-confetti" aria-hidden="true"></div>
+        <img class="final-portrait" src="assets/final-photo.webp" alt="">
+        <h1 class="final-blackletter">HAPPY 18TH NYSHO!</h1>
+        <div class="final-rule"></div>
+      </div>
+    </section>
+  </main>
+
+  <script async src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
